@@ -526,5 +526,90 @@ window.skormSupabase = window.supabase.createClient(
 
   render();
 })();
-</script></body>
+</script><section class="section" id="account">
+  <h2>👤 Аккаунт игрока</h2>
+  <p>Зарегистрируйся или войди, чтобы получать награды.</p>
+
+  <input id="authEmail" type="email" placeholder="Твоя электронная почта">
+  <input id="authPassword" type="password" placeholder="Пароль">
+
+  <button id="registerBtn">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+  <br><br>
+  <button class="secondary" id="loginBtn">ВОЙТИ</button>
+
+  <div class="status" id="authStatus"></div>
+
+  <hr style="border-color:#2b394c;margin:20px 0">
+
+  <h2>🎁 Промокод</h2>
+  <input id="promoInput" type="text" placeholder="Введи промокод">
+  <button id="promoBtn">АКТИВИРОВАТЬ</button>
+  <div class="status" id="promoStatus"></div>
+</section><script>
+const sb = window.skormSupabase;
+
+const authStatus = document.getElementById('authStatus');
+const promoStatus = document.getElementById('promoStatus');
+
+document.getElementById('registerBtn').addEventListener('click', async () => {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+
+  if (!email || !password) {
+    authStatus.textContent = 'Введи почту и пароль.';
+    return;
+  }
+
+  authStatus.textContent = 'Регистрация...';
+
+  const { error } = await sb.auth.signUp({ email, password });
+
+  authStatus.textContent = error
+    ? 'Ошибка: ' + error.message
+    : 'Регистрация отправлена! Проверь почту для подтверждения.';
+});
+
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+
+  authStatus.textContent = 'Выполняется вход...';
+
+  const { error } = await sb.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  authStatus.textContent = error
+    ? 'Ошибка: ' + error.message
+    : 'Ты успешно вошёл в аккаунт!';
+});
+
+document.getElementById('promoBtn').addEventListener('click', async () => {
+  const code = document.getElementById('promoInput').value.trim();
+
+  if (!code) {
+    promoStatus.textContent = 'Введи промокод.';
+    return;
+  }
+
+  promoStatus.textContent = 'Проверяем промокод...';
+
+  const { data, error } = await sb.rpc('redeem_promo', {
+    p_code: code
+  });
+
+  if (error) {
+    promoStatus.textContent = 'Ошибка: ' + error.message;
+    return;
+  }
+
+  if (data && data.success) {
+    promoStatus.textContent = '🎉 Начислено ' + data.reward + ' GOLD!';
+  } else {
+    promoStatus.textContent = data?.message || 'Не удалось активировать промокод.';
+  }
+});
+</script>
+</body>
 </html>
