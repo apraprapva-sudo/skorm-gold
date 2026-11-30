@@ -296,7 +296,13 @@ footer a {
   .wheel { width:250px; }
   .wheel-number { font-size:17px; }
 }
-</style></head><body>
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+window.skormSupabase = window.supabase.createClient(
+  'https://mutgsrtdbgjafxbblids.supabase.co',
+  'sb_publishable_taxmqZ5V0oHPpoM8effmXA_Buno03Ay'
+);
+</script></head><body>
 <main><header>
   <div class="game-brand">
     <div class="game-art">⚔️</div>
