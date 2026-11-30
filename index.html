@@ -401,7 +401,10 @@ window.skormSupabase = window.supabase.createClient(
     try {
       localStorage.setItem(key, JSON.stringify(state));
     } catch(e) {}
-    render();
+    window.skormAddGold = function(amount) {
+  state.gold += Number(amount);
+  save();
+};render();
   }
 
   function render() {
@@ -605,7 +608,8 @@ document.getElementById('promoBtn').addEventListener('click', async () => {
   }
 
   if (data && data.success) {
-    promoStatus.textContent = '🎉 Начислено ' + data.reward + ' GOLD!';
+    window.skormAddGold(data.reward)
+      ;promoStatus.textContent = '🎉 Начислено ' + data.reward + ' GOLD!';
   } else {
     promoStatus.textContent = data?.message || 'Не удалось активировать промокод.';
   }
