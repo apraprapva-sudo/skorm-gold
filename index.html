@@ -398,14 +398,16 @@ window.skormSupabase = window.supabase.createClient(
   }
 
   function save() {
-    try {
-      localStorage.setItem(key, JSON.stringify(state));
-    } catch(e) {}
-    window.skormAddGold = function(amount) {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch(e) {}
+}
+
+window.skormAddGold = function(amount) {
   state.gold += Number(amount);
   save();
-};render();
-  }
+  render();
+};
 
   function render() {
     document.getElementById('gold').textContent = state.gold;
